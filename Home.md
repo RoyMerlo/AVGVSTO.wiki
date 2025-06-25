@@ -1,45 +1,58 @@
-Welcome to the AVGVSTO wiki!
-
 # AVGVSTO USB
 
-**AVGVSTO USB** is a secure and user-friendly encryption/decryption tool developed by Roy Merlo & RPX.  
-It uses AES-GCM encryption for strong data protection and includes features such as secure file deletion and USB protection.
+**AVGVSTO USB** is a secure file encryption and decryption tool developed by Roy Merlo & RPX.  
+It uses AES-GCM encryption for strong cryptographic protection and features a clean, user-friendly GUI built with **Tkinter**.  
+The software ensures secure deletion of original files after operations, and includes USB protection mechanisms to enhance security during use.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)  
-- [Features](#features)  
+- [Key Features](#key-features)  
+- [Technical Details](#technical-details)  
 - [Installation](#installation)  
-- [Usage](#usage)  
-- [Password Protection](#password-protection)  
+- [Usage Guide](#usage-guide)  
+- [Password Management](#password-management)  
 - [Secure File Deletion](#secure-file-deletion)  
 - [USB Protection](#usb-protection)  
-- [Troubleshooting](#troubleshooting)  
+- [Error Handling and Troubleshooting](#error-handling-and-troubleshooting)  
 - [Contributing](#contributing)  
 - [License](#license)  
-- [Contact and More Info](#contact-and-more-info)
+- [Contact & More Information](#contact--more-information)
 
 ---
 
 ## Overview
 
-AVGVSTO USB provides a straightforward GUI application that enables you to encrypt and decrypt files securely using AES-GCM.  
-The application ensures that original files are securely wiped after encryption or decryption, minimizing the risk of data leakage.  
-Additionally, it supports protection mechanisms related to USB devices.
+AVGVSTO USB provides a straightforward way to securely encrypt and decrypt files using AES-GCM cryptography.  
+The application uses a **Tkinter** graphical user interface to offer intuitive controls for selecting files, entering passwords, and monitoring progress.  
+After encryption or decryption, original files are securely overwritten and deleted to prevent data recovery.  
+Additional USB protection features are implemented to safeguard your data when working with removable media.
 
 ---
 
-## Features
+## Key Features
 
-- AES-GCM encryption and decryption with strong cryptography  
-- Secure deletion (wiping) of original files after operations  
-- GUI built with PyQt5 for ease of use  
-- Password-based encryption with 3 attempts for password input  
-- Progress bar to track ongoing encryption/decryption  
-- Clear user notifications and error handling  
-- Official website and updates: [https://roymerlo.github.io/AVGVSTO-SITE/#home](https://roymerlo.github.io/AVGVSTO-SITE/#home)  
+- **AES-GCM Encryption:** Provides authenticated encryption ensuring confidentiality and integrity.  
+- **Tkinter GUI:** Lightweight and easy to use graphical interface.  
+- **Secure File Deletion:** Files are overwritten multiple times before deletion to ensure data cannot be recovered.  
+- **Password Protection:** User-entered password with 3 maximum attempts for decryption.  
+- **Progress Indicators:** Visual progress bars to track encryption and decryption processes.  
+- **USB Device Protection:** Mechanisms to detect and handle USB device interactions safely.  
+- **Clear User Notifications:** Informative messages and error alerts.  
+- **Cross-platform:** Works on Windows, Linux, and macOS (with Python and dependencies installed).  
+
+---
+
+## Technical Details
+
+- **Programming Language:** Python 3.x  
+- **GUI Framework:** Tkinter  
+- **Cryptography Library:** `cryptography` package (AES-GCM mode)  
+- **File Handling:** Secure overwrite before deletion to prevent recovery  
+- **Password Attempts:** Limits decryption attempts to 3 tries before application exit  
+- **File Extensions:** Encrypted files receive `.avgvsto` extension  
 
 ---
 
@@ -47,106 +60,115 @@ Additionally, it supports protection mechanisms related to USB devices.
 
 ### Prerequisites
 
-- Python 3.7+  
-- pip (Python package installer)  
+- Python 3.7 or higher installed on your system  
+- `pip` package manager available  
 
 ### Required Python Packages
 
-- PyQt5  
-- cryptography  
+Install dependencies via:
 
-### Steps
+```bash
+pip install cryptography
 
-1. Clone the repository:
+git clone https://github.com/RoyMerlo/AVGVSTO-USB.git
+cd AVGVSTO-USB
 
-   ```bash
-   git clone https://github.com/RoyMerlo/AVGVSTO-USB.git
-   cd AVGVSTO-USB
+Usage Guide
+Running the Application
 
-pip install -r requirements.txt
+Run the main Python script: python avgvsto.py
+Encrypting a File
 
-python avgvsto.py
-
-Usage
-Encrypting Files
-
-    Launch AVGVSTO USB application.
-
-    Click Select File and choose the file to encrypt.
+    Click Select File and choose the file you want to encrypt.
 
     Enter a strong password when prompted.
 
-    Click Encrypt to start encryption.
+    Click Encrypt.
 
-    The original file will be securely deleted after successful encryption.
+    After successful encryption, the original file is securely deleted.
 
-    The encrypted file will have an .avgvsto extension appended.
+    The encrypted file is saved with the .avgvsto extension.
 
-Decrypting Files
+Decrypting a File
 
-    Launch AVGVSTO USB application.
+    Click Select File and choose a .avgvsto encrypted file.
 
-    Click Select File and choose the .avgvsto encrypted file.
+    Enter the correct password (up to 3 attempts allowed).
 
-    Enter the correct password.
+    Click Decrypt.
 
-    Click Decrypt to start decryption.
+    After successful decryption, the encrypted file is securely deleted.
 
-    After successful decryption, the encrypted file will be securely deleted.
+Password Management
 
-Password Protection
+    Passwords are not stored anywhere by the application.
 
-    You have 3 attempts to enter the correct password when decrypting files.
+    You must remember your password to decrypt files.
 
-    After 3 failed attempts, the application will exit automatically to protect your data.
+    The application allows 3 attempts to enter the correct password during decryption; after the third failed attempt, it will exit automatically to protect your data.
 
-    Choose a strong, memorable password to ensure security.
+    Use a strong, unique password combining letters, numbers, and symbols for best security.
 
 Secure File Deletion
 
-AVGVSTO USB permanently deletes original files after encryption or decryption by overwriting their contents before removal.
-This helps prevent recovery of sensitive data from disk.
+After encryption or decryption, the original file is securely deleted by:
+
+    Overwriting the file content multiple times with random data.
+
+    Removing the file from the filesystem.
+
+This helps ensure that sensitive information cannot be recovered by standard recovery tools.
 USB Protection
 
-The application includes features designed to detect and manage USB device interactions, enhancing security when working with external drives.
-Troubleshooting
+AVGVSTO USB includes basic USB protection features to:
 
-    Wrong password errors: Verify your password carefully. Remember that after 3 failed attempts, the program exits.
+    Detect USB device insertion/removal events during operation.
 
-    Missing dependencies: Ensure PyQt5 and cryptography libraries are installed (pip install -r requirements.txt).
+    Prevent accidental data leaks or unauthorized access through USB drives.
 
-    File not found: Make sure the file path is correct and you have appropriate permissions.
+    Prompt the user with warnings or block operations if suspicious USB activity is detected.
 
-    Operation freezes: Check for adequate disk space and close other heavy programs.
+Error Handling and Troubleshooting
+
+    Incorrect Password: Displays a clear error and counts attempts. After 3 failures, the program exits.
+
+    File Not Found: Ensure the file path is correct and the file exists.
+
+    Missing Dependencies: Install missing packages via pip install cryptography.
+
+    Permission Errors: Run the program with sufficient permissions to read/write files.
+
+    Unexpected Crashes: Check Python version compatibility and update libraries if needed.
+
+    Freezing or Unresponsive UI: Ensure your system meets minimum requirements and no other heavy tasks are blocking resources.
 
 Contributing
 
-Contributions are welcome! If you want to contribute:
+Contributions and suggestions are welcome! To contribute:
 
-    Fork the repository.
+    Fork the repository on GitHub.
 
-    Create a new branch for your feature or bugfix.
+    Create a new branch for your changes.
 
-    Commit your changes with clear messages.
+    Make your improvements or fixes with clear commit messages.
 
-    Submit a pull request for review.
+    Submit a pull request describing your changes.
 
-Please follow the coding style and maintain clear documentation.
+Please follow the existing coding style and maintain code readability and documentation.
 License
 
 This project is licensed under the GNU General Public License (GPL).
-See the LICENSE file for details or visit:
+See the LICENSE file for full details or visit:
 https://www.gnu.org/licenses/gpl-3.0.en.html
-Contact and More Info
+Contact & More Information
 
-    Author: Roy Merlo
+    Author: Roy Merlo & RPX
 
-    GitHub: https://github.com/RoyMerlo
+    GitHub Profile: https://github.com/RoyMerlo
 
-    Official Website: https://roymerlo.github.io/AVGVSTO-SITE/#home
+    Official Website & Documentation: https://roymerlo.github.io/AVGVSTO-SITE/#home
 
-Feel free to open issues or contact via GitHub for support or questions.
+Feel free to open issues or submit feedback on GitHub.
 
-Thank you for using AVGVSTO USB!
-Developed by Roy Merlo & RPX
-
+Thank you for choosing AVGVSTO USB!
+Developed with passion by Roy Merlo & RPX
