@@ -15,6 +15,23 @@ It is designed to safely encrypt and decrypt files using AES-GCM encryption, wit
 - User-friendly GUI interface (Tk)
 - Password-based encryption with limited retry attempts
 - Progress bar for operations
+
+# Installation Guide
+
+## Requirements
+
+- Python 3.7 or higher
+- Tkinter
+- cryptography library
+
+## Steps
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/RoyMerlo/AVGVSTO-USB.git
+   cd AVGVSTO-USB
+
 - Clear error and status messages
 
 ---
@@ -38,3 +55,5 @@ Developed by:
 
 This project is licensed under the GNU General Public License (GPL).  
 See the [LICENSE](LICENSE) file for details.
+
+
