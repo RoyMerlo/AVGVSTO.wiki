@@ -12,7 +12,7 @@ It is designed to safely encrypt and decrypt files using AES-GCM encryption, wit
 - AES-GCM encryption and decryption
 - Secure file deletion (secure wiping of original files after encryption)
 - USB device protection
-- User-friendly GUI interface (PyQt5)
+- User-friendly GUI interface (Tk)
 - Password-based encryption with limited retry attempts
 - Progress bar for operations
 - Clear error and status messages
